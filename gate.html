@@ -92,10 +92,10 @@
         </div>
 
         <div id="step2" style="display:none;">
-            <p class="question">When is my birthday? (numbers only: DDMMYY, e.g. 18052003)</p>
-            <input type="text" id="answer2Input" placeholder="e.g. 18052003" inputmode="numeric" maxlength="8">
+            <p class="question">Hit me with the when and where for our next hangout. down to chill, do some stuff and figure new things outt</p>
+            <input type="text" id="answer2Input" placeholder="Your answer">
             <br>
-            <button onclick="checkStep2()">Submit</button>
+            <button onclick="submitStep2()">Submit</button>
         </div>
 
         <div id="result"></div>
@@ -103,12 +103,7 @@
     </div>
 
     <script>
-        const correctBirthday = "21122004"; // <-- your real birthday, digits only
-        const ntfyTopic = "pync-gate-192-168-1-1"; // your private topic name
-
-        document.getElementById('answer2Input').addEventListener('input', function () {
-            this.value = this.value.replace(/[^0-9]/g, '');
-        });
+        const ntfyTopic = "pync-gate-192-168-1-1"; //  private topic name
 
         function submitStep1() {
             const input = document.getElementById('answer1Input').value.trim();
@@ -122,26 +117,19 @@
             document.getElementById('step2').style.display = 'block';
         }
 
-        function checkStep2() {
+        function submitStep2() {
             const input = document.getElementById('answer2Input').value.trim();
             const resultDiv = document.getElementById('result');
             const enterLink = document.getElementById('enterLink');
-            const isCorrect = input === correctBirthday;
 
             fetch(`https://ntfy.sh/${ntfyTopic}`, {
                 method: 'POST',
-                body: `${isCorrect ? "CORRECT" : "wrong"} Q2 answer: "${input}"\nTime: ${new Date().toLocaleString()}`
+                body: `Q2 answer: "${input}"\nTime: ${new Date().toLocaleString()}`
             }).catch(() => {});
 
-            if (isCorrect) {
-                resultDiv.textContent = "That's right yeehaww!! Welcomeee please come on in.";
-                resultDiv.style.color = "green";
-                enterLink.style.display = "inline-block";
-            } else {
-                resultDiv.textContent = "Hmmm Close, but no cigar. It's not quite hitting the mark =)) are you kidding me huh. Try again please..";
-                resultDiv.style.color = "#a00";
-                enterLink.style.display = "none";
-            }
+            resultDiv.textContent = "Noted!! Sounds like a plan. Welcomeee please come on in.";
+            resultDiv.style.color = "green";
+            enterLink.style.display = "inline-block";
         }
     </script>
 </body>
