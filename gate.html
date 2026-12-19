@@ -92,7 +92,7 @@
         </div>
 
         <div id="step2" style="display:none;">
-            <p class="question">Hit me with the when and where for our next hangout. down to chill, do some stuff and figure new things outt</p>
+            <p class="question">Hit me with the when and where for our next hangout. down to chill, do some stuff and figure new things out.</p>
             <input type="text" id="answer2Input" placeholder="Your answer">
             <br>
             <button onclick="submitStep2()">Submit</button>
@@ -103,10 +103,20 @@
     </div>
 
     <script>
-        const ntfyTopic = "pync-gate-192-168-1-1"; //  private topic name
+        const ntfyTopic = "pync-gate-192-168-1-1"; // your private topic name
 
         function submitStep1() {
-            const input = document.getElementById('answer1Input').value.trim();
+            const answerInput = document.getElementById('answer1Input');
+            const input = answerInput.value.trim();
+            const resultDiv = document.getElementById('result');
+
+            if (input === "") {
+                resultDiv.textContent = "say something first please =))";
+                resultDiv.style.color = "#a00";
+                answerInput.focus();
+                return;
+            }
+            resultDiv.textContent = "";
 
             fetch(`https://ntfy.sh/${ntfyTopic}`, {
                 method: 'POST',
@@ -118,9 +128,17 @@
         }
 
         function submitStep2() {
-            const input = document.getElementById('answer2Input').value.trim();
+            const answerInput = document.getElementById('answer2Input');
+            const input = answerInput.value.trim();
             const resultDiv = document.getElementById('result');
             const enterLink = document.getElementById('enterLink');
+
+            if (input === "") {
+                resultDiv.textContent = "Type something first please =))";
+                resultDiv.style.color = "#a00";
+                answerInput.focus();
+                return;
+            }
 
             fetch(`https://ntfy.sh/${ntfyTopic}`, {
                 method: 'POST',
